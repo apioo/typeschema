@@ -1,20 +1,20 @@
 {
   "definitions": {
     "DefinitionType": {
-      "description": "The abstract base type for all schema definitions. It provides common metadata such as descriptions and deprecation status.",
+      "description": "The abstract base type for all entries under 'definitions'. A definition is either a struct, a map or an array. It contains the fields which all of them share.",
       "type": "struct",
       "base": true,
       "properties": {
         "description": {
-          "description": "A brief explanation of the purpose and usage of this definition.",
+          "description": "A short text which explains the purpose of this definition.",
           "type": "string"
         },
         "type": {
-          "description": "The discriminator value used to identify the specific definition type.",
+          "description": "The kind of definition: 'struct', 'map' or 'array'.",
           "type": "string"
         },
         "deprecated": {
-          "description": "Indicates whether this type is deprecated and should not be used in new implementations.",
+          "description": "If true, this definition is outdated and should no longer be used.",
           "type": "boolean"
         }
       },
@@ -26,7 +26,7 @@
       }
     },
     "StructDefinitionType": {
-      "description": "Represents an object with a fixed set of properties (such as a class or record). Supports inheritance and explicit property typing.",
+      "description": "An object with a fixed set of named properties, like a class or record. Each property has its own type, and a struct can inherit properties from a parent struct.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -38,16 +38,16 @@
           "default": "struct"
         },
         "parent": {
-          "description": "A reference to another struct definition from which this struct inherits properties.",
+          "description": "A reference to a parent struct. This struct inherits all properties of the parent. If the parent uses generics, they can be set through the 'template' of the reference.",
           "type": "reference",
           "target": "ReferencePropertyType"
         },
         "base": {
-          "description": "When set to true, marks this struct as an abstract base type that cannot be instantiated directly.",
+          "description": "If true, this struct is abstract: it is only used as a parent for other structs and no instance can be created from it. Defaults to false.",
           "type": "boolean"
         },
         "properties": {
-          "description": "A map of property names to their respective schema definitions.",
+          "description": "The properties of this struct. Each key is a property name and each value describes the type of that property.",
           "type": "map",
           "schema": {
             "type": "reference",
@@ -55,11 +55,11 @@
           }
         },
         "discriminator": {
-          "description": "The property name used to determine the concrete subclass during deserialization.",
+          "description": "The name of the property whose value tells which child struct an object represents, e.g. 'type'. Used for polymorphism on base structs, requires 'mapping'.",
           "type": "string"
         },
         "mapping": {
-          "description": "Maps discriminator field values to their corresponding definition names to support polymorphism.",
+          "description": "Required if 'discriminator' is set. Each key is the name of a child struct definition and each value is the discriminator value which selects it, e.g. {\"Dog\": \"dog\"}.",
           "type": "map",
           "schema": {
             "type": "string"
@@ -68,7 +68,7 @@
       }
     },
     "CollectionDefinitionType": {
-      "description": "The abstract base type for collection definitions that contain multiple elements of a uniform type.",
+      "description": "The abstract base type for map and array definitions, which contain any number of values of the same type.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -77,11 +77,11 @@
       "base": true,
       "properties": {
         "type": {
-          "description": "The collection type identifier (e.g., 'map' or 'array').",
+          "description": "The kind of collection: 'map' or 'array'.",
           "type": "string"
         },
         "schema": {
-          "description": "The schema definition for the elements or values contained in this collection.",
+          "description": "The type of every item in an array, or of every value in a map.",
           "type": "reference",
           "target": "PropertyType"
         }
@@ -93,7 +93,7 @@
       }
     },
     "MapDefinitionType": {
-      "description": "Represents a key-value map with dynamic key names where all values conform to the same schema.",
+      "description": "A map (dictionary) with arbitrary string keys, where all values have the same type.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -107,7 +107,7 @@
       }
     },
     "ArrayDefinitionType": {
-      "description": "Represents an ordered list of elements where every item conforms to the same schema.",
+      "description": "An ordered list where all items have the same type.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -121,24 +121,24 @@
       }
     },
     "PropertyType": {
-      "description": "The abstract base type for all property definitions within a struct or collection.",
+      "description": "The abstract base type for the types of struct properties, array items and map values. It contains the fields which all of them share.",
       "type": "struct",
       "base": true,
       "properties": {
         "description": {
-          "description": "Documentation explaining the purpose and usage of this property.",
+          "description": "A short text which explains the purpose of this property.",
           "type": "string"
         },
         "type": {
-          "description": "The discriminator value used to identify the specific property type.",
+          "description": "The kind of property: 'string', 'integer', 'number', 'boolean', 'map', 'array', 'any', 'generic' or 'reference'.",
           "type": "string"
         },
         "deprecated": {
-          "description": "Indicates whether this property is deprecated and should no longer be used.",
+          "description": "If true, this property is outdated and should no longer be used.",
           "type": "boolean"
         },
         "nullable": {
-          "description": "Indicates whether this property accepts a null value.",
+          "description": "If true, the value of this property can also be null.",
           "type": "boolean"
         }
       },
@@ -156,7 +156,7 @@
       }
     },
     "ScalarPropertyType": {
-      "description": "The abstract base type for simple scalar value properties (strings, integers, numbers, booleans).",
+      "description": "The abstract base type for properties which hold a single simple value: string, integer, number or boolean.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -165,7 +165,7 @@
       "base": true,
       "properties": {
         "type": {
-          "description": "The specific scalar type name.",
+          "description": "The kind of scalar: 'string', 'integer', 'number' or 'boolean'.",
           "type": "string"
         }
       },
@@ -178,7 +178,7 @@
       }
     },
     "StringPropertyType": {
-      "description": "Represents a sequence of characters, with optional formatting rules.",
+      "description": "A text value, optionally with a specific format.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -190,17 +190,17 @@
           "default": "string"
         },
         "format": {
-          "description": "Specifies a semantic format or hint for the string value (e.g., 'date-time', 'email', 'uri').",
+          "description": "The format of the string: 'date', 'date-time' or 'time'. A code generator may use a matching native type, otherwise it should use a string.",
           "type": "string"
         },
         "default": {
-          "description": "The default string value to use if the property is omitted.",
+          "description": "The value to use if the property is not provided.",
           "type": "string"
         }
       }
     },
     "IntegerPropertyType": {
-      "description": "Represents a whole number without fractional components.",
+      "description": "A whole number without a fractional part.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -212,13 +212,13 @@
           "default": "integer"
         },
         "default": {
-          "description": "The default integer value to use if the property is omitted.",
+          "description": "The value to use if the property is not provided.",
           "type": "integer"
         }
       }
     },
     "NumberPropertyType": {
-      "description": "Represents a numeric value, including floating-point and decimal numbers.",
+      "description": "A number which can have a fractional part (floating-point or decimal).",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -230,13 +230,13 @@
           "default": "number"
         },
         "default": {
-          "description": "The default number value to use if the property is omitted.",
+          "description": "The value to use if the property is not provided.",
           "type": "number"
         }
       }
     },
     "BooleanPropertyType": {
-      "description": "Represents a boolean true or false value.",
+      "description": "A boolean value: true or false.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -248,13 +248,13 @@
           "default": "boolean"
         },
         "default": {
-          "description": "The default boolean value to use if the property is omitted.",
+          "description": "The value to use if the property is not provided.",
           "type": "boolean"
         }
       }
     },
     "CollectionPropertyType": {
-      "description": "The abstract base type for properties that define inline collections (maps or arrays).",
+      "description": "The abstract base type for map and array properties, which are declared directly at the property instead of as a separate definition.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -263,11 +263,11 @@
       "base": true,
       "properties": {
         "type": {
-          "description": "The collection type identifier.",
+          "description": "The kind of collection: 'map' or 'array'.",
           "type": "string"
         },
         "schema": {
-          "description": "The schema definition for the items contained within this collection property.",
+          "description": "The type of every item in an array, or of every value in a map.",
           "type": "reference",
           "target": "PropertyType"
         }
@@ -279,7 +279,7 @@
       }
     },
     "MapPropertyType": {
-      "description": "Represents a property containing a key-value map where all values share the same schema.",
+      "description": "A property which holds a map (dictionary) with arbitrary string keys, where all values have the same type.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -293,7 +293,7 @@
       }
     },
     "ArrayPropertyType": {
-      "description": "Represents a property containing a list of items that share the same schema.",
+      "description": "A property which holds an ordered list where all items have the same type.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -307,7 +307,7 @@
       }
     },
     "AnyPropertyType": {
-      "description": "Represents a wildcard property that accepts any valid JSON value (object, array, string, number, boolean, or null).",
+      "description": "A property which accepts any JSON value: object, array, string, number, boolean or null.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -321,7 +321,7 @@
       }
     },
     "GenericPropertyType": {
-      "description": "Represents a generic placeholder type that is resolved at runtime or via template arguments.",
+      "description": "A placeholder for a type which is not fixed yet. The concrete type is chosen through the 'template' of a reference which points to the surrounding definition.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -333,13 +333,13 @@
           "default": "generic"
         },
         "name": {
-          "description": "The generic parameter name (e.g., 'T'), which is bound via the template map in a reference.",
+          "description": "The name of the placeholder, e.g. 'T'. It is used as key in the 'template' of a reference.",
           "type": "string"
         }
       }
     },
     "ReferencePropertyType": {
-      "description": "Represents a reference to a type defined in the global definitions dictionary.",
+      "description": "A reference to a type which is defined under 'definitions', either in this document or in an imported one.",
       "type": "struct",
       "parent": {
         "type": "reference",
@@ -351,11 +351,11 @@
           "default": "reference"
         },
         "target": {
-          "description": "The key of the target definition in the definitions map.",
+          "description": "The name of the referenced definition under 'definitions'. A type from an imported document is written as 'namespace:Name'.",
           "type": "string"
         },
         "template": {
-          "description": "Binds generic parameter names in the target definition to concrete definition names.",
+          "description": "Sets concrete types for the generics of the target. Each key is a generic name, e.g. 'T', and each value is the name of the definition which replaces it.",
           "type": "map",
           "schema": {
             "type": "string"
@@ -364,18 +364,18 @@
       }
     },
     "TypeSchema": {
-      "description": "The root document object containing namespace imports, type definitions, and the root entry point.",
+      "description": "The top-level object of a TypeSchema document. It contains the imports, the definitions and the name of the root definition.",
       "type": "struct",
       "properties": {
         "import": {
-          "description": "Maps namespace aliases to external TypeSchema document locations.",
+          "description": "Includes other TypeSchema documents. Each key is a freely chosen namespace and each value is the URL of a document (file, http or https).",
           "type": "map",
           "schema": {
             "type": "string"
           }
         },
         "definitions": {
-          "description": "A dictionary mapping definition names to their respective schema definitions.",
+          "description": "All types of this document. Each key is the name of a type and each value is its definition.",
           "type": "map",
           "schema": {
             "type": "reference",
@@ -383,7 +383,7 @@
           }
         },
         "root": {
-          "description": "The name of the primary entry-point definition for this schema.",
+          "description": "Optional name of the main definition, which is the entry point of this document.",
           "type": "string"
         }
       }
