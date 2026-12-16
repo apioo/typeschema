@@ -6,8 +6,8 @@ defaults:
   run:
     working-directory: www
 jobs:
-  psalm:
-    name: Psalm
+  phpstan:
+    name: PHPStan
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -15,7 +15,7 @@ jobs:
       - name: Install PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.4
+          php-version: 8.5
           coverage: none
       - name: Composer install
         run: composer install --no-interaction --no-ansi --no-progress
