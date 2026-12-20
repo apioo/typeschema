@@ -8,7 +8,7 @@ use PSX\Api\Attribute\Path;
 use PSX\Framework\Controller\ControllerAbstract;
 use PSX\Framework\Http\Writer\Template;
 use PSX\Framework\Loader\ReverseRouter;
-use PSX\Http\Exception\BadRequestException;
+use PSX\Http\Exception\NotFoundException;
 use PSX\Schema\GeneratorFactory;
 
 class Integration extends ControllerAbstract
@@ -23,8 +23,8 @@ class Integration extends ControllerAbstract
     {
         $data = [
             'title' => 'Integration | TypeSchema',
-            'description' => 'How to read and write JSON with the DTOs generated from TypeSchema in C#, Go, Java, PHP, Python, Rust, TypeScript and Visual Basic.',
-            'keywords' => 'TypeSchema integration, DTO, JSON serialization, C#, Go, Java, PHP, Python, Rust, TypeScript, Visual Basic',
+            'description' => 'How to read and write JSON with the DTOs generated from TypeSchema in C#, Go, Java, PHP, Python, Rust and TypeScript.',
+            'keywords' => 'TypeSchema integration, DTO, JSON serialization, C#, Go, Java, PHP, Python, Rust, TypeScript',
             'method' => explode('::', __METHOD__),
             'types' => $this->getTypes(),
         ];
@@ -38,7 +38,7 @@ class Integration extends ControllerAbstract
     public function showType(string $type): mixed
     {
         if (!in_array($type, GeneratorFactory::getPossibleTypes())) {
-            throw new BadRequestException('Provided an invalid type');
+            throw new NotFoundException('Provided an invalid type');
         }
 
         $dtoFile = __DIR__ . '/../../resources/template/integration/' . $type . '_dto.txt';
@@ -46,7 +46,7 @@ class Integration extends ControllerAbstract
         $descriptionFile = __DIR__ . '/../../resources/template/integration/' . $type . '_description.html';
 
         if (!is_file($dtoFile) || !is_file($integrationFile)) {
-            throw new BadRequestException('No integration available for the provided type');
+            throw new NotFoundException('No integration available for the provided type');
         }
 
         $data = [

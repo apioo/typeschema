@@ -8,7 +8,11 @@
   <title><?php if(isset($title)): ?><?php echo $title; ?><?php else: ?>TypeSchema<?php endif; ?></title>
   <link rel="icon" href="<?php echo $base; ?>/img/favicon.ico">
   <link rel="stylesheet" href="<?php echo $base; ?>/css/app.min.css">
+<?php if (empty($noindex)): ?>
   <link rel="canonical" href="<?php echo $router->getUrl($method, isset($parameters) ? (array) $parameters : []); ?>">
+<?php else: ?>
+  <meta name="robots" content="noindex">
+<?php endif; ?>
   <script defer src="<?php echo $base; ?>/js/app.min.js"></script>
 <?php if (isset($js) && is_array($js)): ?>
   <?php foreach ($js as $link): ?><script src="<?php echo $link; ?>"></script>
@@ -29,7 +33,9 @@
 </head>
 <body>
 <?php
+$version = require __DIR__ . '/version.php';
 $navigation = [
+    'Getting Started' => \App\Controller\GettingStarted::class,
     'Specification' => \App\Controller\Specification::class,
     'Integration' => \App\Controller\Integration::class,
     'Ecosystem' => \App\Controller\Ecosystem::class,

@@ -20,4 +20,8 @@ return static function (ContainerConfigurator $container) {
         ->public();
 
     $services->load('App\\Service\\', __DIR__ . '/../src/Service');
+
+    $services->set(\App\Http\NotFoundDispatcher::class)
+        ->decorate(\PSX\Engine\DispatchInterface::class)
+        ->args([\Symfony\Component\DependencyInjection\Loader\Configurator\service('.inner'), \Symfony\Component\DependencyInjection\Loader\Configurator\service(\PSX\Framework\Loader\ReverseRouter::class)]);
 };

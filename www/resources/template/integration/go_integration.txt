@@ -1,4 +1,4 @@
-package TypeSchema;
+package main
 
 import "os"
 import "encoding/json"

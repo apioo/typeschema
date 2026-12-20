@@ -3,10 +3,21 @@
 <footer class="footer site-footer">
   <div class="container">
     <div class="columns">
-      <div class="column is-5">
+      <div class="column is-4">
         <p class="has-text-weight-bold mb-2">TypeSchema</p>
         <p>A JSON specification to describe data models.</p>
+        <p class="mt-3">Version <?php echo $version; ?></p>
         <p class="mt-3">Part of the <a href="https://apioo.de">Apioo-Project</a></p>
+      </div>
+      <div class="column">
+        <p class="footer-title">Documentation</p>
+        <ul>
+          <li><a href="<?php echo $router->getAbsolutePath([\App\Controller\GettingStarted::class, 'show']); ?>">Getting Started</a></li>
+          <li><a href="<?php echo $router->getAbsolutePath([\App\Controller\Specification::class, 'show']); ?>">Specification</a></li>
+          <li><a href="<?php echo $router->getAbsolutePath([\App\Controller\TypeMapping::class, 'show']); ?>">Type Mapping</a></li>
+          <li><a href="<?php echo $router->getAbsolutePath([\App\Controller\Developer::class, 'show']); ?>">Developer</a></li>
+          <li><a href="https://github.com/apioo/typeschema/blob/master/specification/typeschema.json">typeschema.json</a></li>
+        </ul>
       </div>
       <div class="column">
         <p class="footer-title">Links</p>

@@ -8,7 +8,6 @@ $libraries = [
     'python' => 'Pydantic',
     'rust' => 'Serde',
     'typescript' => 'Native JSON',
-    'visualbasic' => 'System.Text.Json',
 ];
 ?>
 

@@ -2,10 +2,15 @@
 
 require_once __DIR__ . '/vendor/autoload.php';
 
-$data = json_decode(file_get_contents(__DIR__ . '/input.json'));
+use PSX\Schema\ObjectMapper;
+use PSX\Schema\SchemaManager;
+use PSX\Schema\SchemaSource;
+use TypeSchema\DTO\Student;
 
-$objectMapper = new \PSX\Schema\ObjectMapper();
+$input = file_get_contents(__DIR__ . '/input.json');
 
-$student = $objectMapper->readJson($data, \PSX\Schema\SchemaSource::fromClass(Student::class));
+$objectMapper = new ObjectMapper(new SchemaManager());
 
-file_put_contents(__DIR__ . '/output.json', \json_encode($student));
+$student = $objectMapper->readJson($input, SchemaSource::fromClass(Student::class));
+
+file_put_contents(__DIR__ . '/output.json', $objectMapper->writeJson($student));

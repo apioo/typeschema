@@ -1,12 +1,11 @@
-from pydantic import BaseModel, Field, GetCoreSchemaHandler
-from pydantic_core import CoreSchema, core_schema
-from typing import Any, Dict, Generic, List, Optional, TypeVar
+from __future__ import annotations
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 # A simple student struct
 class Student(BaseModel):
-    first_name: Optional[str] = Field(default=None, alias="firstName")
-    last_name: Optional[str] = Field(default=None, alias="lastName")
-    age: Optional[int] = Field(default=None, alias="age")
-    pass
-
+    model_config = ConfigDict(populate_by_name=True)
+    first_name: str | None = Field(default=None, alias="firstName")
+    last_name: str | None = Field(default=None, alias="lastName")
+    age: int | None = None

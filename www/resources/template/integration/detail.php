@@ -1,8 +1,4 @@
 <?php include __DIR__ . '/../inc/header.php'; ?>
-<?php
-// highlight.js uses a different name for Visual Basic
-$language = $type === 'visualbasic' ? 'vbnet' : $type;
-?>
 
 <section class="section hero-site">
   <div class="container">
@@ -24,14 +20,14 @@ $language = $type === 'visualbasic' ? 'vbnet' : $type;
         <h2 class="title is-5">DTO</h2>
         <figure class="code-file is-auto">
           <figcaption><span>Student</span><span>generated</span></figcaption>
-          <pre><code class="language-<?php echo $language; ?>"><?php echo htmlspecialchars($dto); ?></code></pre>
+          <pre><code class="language-<?php echo $type; ?>"><?php echo htmlspecialchars($dto); ?></code></pre>
         </figure>
       </div>
       <div class="column">
         <h2 class="title is-5">Integration</h2>
         <figure class="code-file is-auto">
           <figcaption><span>Read and write JSON</span><span>your code</span></figcaption>
-          <pre><code class="language-<?php echo $language; ?>"><?php echo htmlspecialchars($integration); ?></code></pre>
+          <pre><code class="language-<?php echo $type; ?>"><?php echo htmlspecialchars($integration); ?></code></pre>
         </figure>
       </div>
     </div>

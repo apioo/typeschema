@@ -1,10 +1,12 @@
 from pathlib import Path
 
+from student import Student
+
 input = Path('input.json').read_text()
 
 student = Student.model_validate_json(input)
 
-output = student.model_dump_json()
+output = student.model_dump_json(by_alias=True)
 
 Path('output.json').write_text(output)
 

@@ -9,7 +9,7 @@ use PSX\Api\Attribute\Path;
 use PSX\Framework\Controller\ControllerAbstract;
 use PSX\Framework\Http\Writer\Template;
 use PSX\Framework\Loader\ReverseRouter;
-use PSX\Http\Exception\BadRequestException;
+use PSX\Http\Exception\NotFoundException;
 use PSX\Schema\Generator\Code\Chunks;
 use PSX\Schema\Exception\GeneratorException;
 use PSX\Schema\Generator\Config;
@@ -29,7 +29,7 @@ class Example extends ControllerAbstract
     public function show(string $type): mixed
     {
         if (!in_array($type, GeneratorFactory::getPossibleTypes())) {
-            throw new BadRequestException('Provided an invalid type');
+            throw new NotFoundException('Provided an invalid type');
         }
 
         $item = $this->cache->getItem('example-cache-' . $type);

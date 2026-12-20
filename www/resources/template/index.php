@@ -223,8 +223,10 @@ CODE,
         <p class="subtitle is-5 mt-2">Define your types once and generate clean, type-safe code for many programming languages.</p>
         <div class="buttons">
           <a class="button is-link" href="<?php echo $specification; ?>">Read the Specification</a>
+          <a class="button" href="<?php echo $router->getAbsolutePath([\App\Controller\GettingStarted::class, 'show']); ?>">Getting Started</a>
           <a class="button" href="https://sandbox.sdkgen.app/">Open Sandbox</a>
         </div>
+        <p class="is-size-7 has-text-grey">Version <?php echo $version; ?></p>
       </div>
       <div class="column">
         <figure class="code-file is-auto">

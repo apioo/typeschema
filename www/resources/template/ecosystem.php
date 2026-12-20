@@ -37,7 +37,7 @@ $libraries = [
 
 // name, description, repository, link label, link
 $integrations = [
-    ['Docker', 'Run the code generator inside a container', 'typeschema-generator', 'Docker Hub', 'https://hub.docker.com/r/fusio/typeschema-generator'],
+    ['Docker', 'Run the code generator inside a container', 'typeschema-generator', 'Docker Hub', 'https://hub.docker.com/r/apiootech/typeschema-generator'],
     ['GitHub Action', 'Run the code generator inside your GitHub workflow', 'typeschema-generator-action', 'Marketplace', 'https://github.com/marketplace/actions/typeschema-code-generator'],
 ];
 ?>

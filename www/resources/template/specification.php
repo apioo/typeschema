@@ -37,6 +37,7 @@ $contents = [
     ]],
     'Import' => ['5. Import', []],
     'Root' => ['6. Root', []],
+    'Version' => ['7. Version History', []],
 ];
 ?>
 
@@ -66,6 +67,8 @@ $contents = [
         <article class="content spec">
           <h1 class="title">Specification</h1>
           <p class="subtitle">A JSON specification to describe data models.</p>
+          <p class="is-size-7">Version <?php echo $version; ?> &middot; <a href="https://github.com/apioo/typeschema/blob/master/specification/typeschema.json">Machine-readable definition (typeschema.json)</a> &middot;
+            <a href="<?php echo $router->getAbsolutePath([\App\Controller\TypeMapping::class, 'show']); ?>">Type mapping</a></p>
 
           <section id="Introduction">
             <h2>1. Introduction</h2>
@@ -107,6 +110,16 @@ CODE); ?>
 
           <section id="Definition-Types">
             <h2>3. Definition Types</h2>
+            <p>Every definition type can contain the following properties.</p>
+            <table>
+              <thead>
+                <tr><th>Property</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>description</code></td><td>A short text which explains the purpose of this definition.</td></tr>
+                <tr><td><code>deprecated</code></td><td>If <code>true</code>, this definition is outdated and should no longer be used.</td></tr>
+              </tbody>
+            </table>
 
             <div id="Definition-Type-Struct">
               <h3>3.1 <code>struct</code></h3>
@@ -204,6 +217,18 @@ CODE); ?>
 
           <section id="Property-Types">
             <h2>4. Property Types</h2>
+            <p>Every property type can contain the following properties.</p>
+            <table>
+              <thead>
+                <tr><th>Property</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>description</code></td><td>A short text which explains the purpose of this property.</td></tr>
+                <tr><td><code>deprecated</code></td><td>If <code>true</code>, this property is outdated and should no longer be used.</td></tr>
+                <tr><td><code>nullable</code></td><td>If <code>true</code>, the value of this property can also be <code>null</code>.</td></tr>
+                <tr><td><code>default</code></td><td>The value to use if the property is not provided. Only available for <code>string</code>, <code>integer</code>, <code>number</code> and <code>boolean</code>.</td></tr>
+              </tbody>
+            </table>
 
             <div id="Property-Type-String">
               <h3>4.1 <code>string</code></h3>
@@ -395,6 +420,24 @@ CODE); ?>
     "root": "TypeA"
 }
 CODE); ?>
+          </section>
+
+          <section id="Version">
+            <h2>7. Version History</h2>
+            <p>The current version of the specification is <strong><?php echo $version; ?></strong>. TypeSchema describes itself in
+              <a href="https://github.com/apioo/typeschema/blob/master/specification/typeschema.json">typeschema.json</a>, the
+              <a href="https://github.com/apioo/typeschema/commits/master/specification/typeschema.json">complete list of changes</a> is available on GitHub.</p>
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Change</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>December 2026</td><td>Improved descriptions of the types and properties.</td></tr>
+                <tr><td>October 2026</td><td>Added <code>default</code> to <code>integer</code>, <code>number</code> and <code>boolean</code> properties.</td></tr>
+                <tr><td>October 2025</td><td>Added <code>default</code> to <code>string</code> properties.</td></tr>
+                <tr><td>October 2024</td><td>First description of the current type system with definition types and property types.</td></tr>
+              </tbody>
+            </table>
           </section>
         </article>
 
