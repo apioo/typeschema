@@ -506,16 +506,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.19.0",
+            "version": "7.19.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324"
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
-                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
                 "shasum": ""
             },
             "require": {
@@ -614,7 +614,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.19.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
             },
             "funding": [
                 {
@@ -630,7 +630,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:25:19+00:00"
+            "time": "2026-12-17T00:46:39+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -1135,38 +1135,38 @@
         },
         {
             "name": "phpdocumentor/type-resolver",
-            "version": "1.12.0",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpDocumentor/TypeResolver.git",
-                "reference": "92a98ada2b93d9b201a613cb5a33584dde25f195"
+                "reference": "dbe2133bb23e2e33a6834f4ed417f24a1b167769"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/92a98ada2b93d9b201a613cb5a33584dde25f195",
-                "reference": "92a98ada2b93d9b201a613cb5a33584dde25f195",
+                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/dbe2133bb23e2e33a6834f4ed417f24a1b167769",
+                "reference": "dbe2133bb23e2e33a6834f4ed417f24a1b167769",
                 "shasum": ""
             },
             "require": {
                 "doctrine/deprecations": "^1.0",
-                "php": "^7.3 || ^8.0",
+                "php": "^7.4 || ^8.0",
                 "phpdocumentor/reflection-common": "^2.0",
-                "phpstan/phpdoc-parser": "^1.18|^2.0"
+                "phpstan/phpdoc-parser": "^2.0"
             },
             "require-dev": {
                 "ext-tokenizer": "*",
                 "phpbench/phpbench": "^1.2",
-                "phpstan/extension-installer": "^1.1",
-                "phpstan/phpstan": "^1.8",
-                "phpstan/phpstan-phpunit": "^1.1",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
                 "phpunit/phpunit": "^9.5",
-                "rector/rector": "^0.13.9",
-                "vimeo/psalm": "^4.25"
+                "psalm/phar": "^4"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-1.x": "1.x-dev"
+                    "dev-1.x": "1.x-dev",
+                    "dev-2.x": "2.x-dev"
                 }
             },
             "autoload": {
@@ -1187,9 +1187,9 @@
             "description": "A PSR-5 based resolver of Class names, Types and Structural Element Names",
             "support": {
                 "issues": "https://github.com/phpDocumentor/TypeResolver/issues",
-                "source": "https://github.com/phpDocumentor/TypeResolver/tree/1.12.0"
+                "source": "https://github.com/phpDocumentor/TypeResolver/tree/2.1.0"
             },
-            "time": "2025-11-21T15:09:14+00:00"
+            "time": "2026-09-27T19:32:54+00:00"
         },
         {
             "name": "phpstan/phpdoc-parser",
@@ -1650,16 +1650,16 @@
         },
         {
             "name": "psx/api",
-            "version": "v8.0.1",
+            "version": "v8.0.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/apioo/psx-api.git",
-                "reference": "ee6296251fc1e0aadba10ce6cbaac02da198f2a3"
+                "reference": "671cdeba9523e3ed69984532ed6f75ea9805dc5f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/apioo/psx-api/zipball/ee6296251fc1e0aadba10ce6cbaac02da198f2a3",
-                "reference": "ee6296251fc1e0aadba10ce6cbaac02da198f2a3",
+                "url": "https://api.github.com/repos/apioo/psx-api/zipball/671cdeba9523e3ed69984532ed6f75ea9805dc5f",
+                "reference": "671cdeba9523e3ed69984532ed6f75ea9805dc5f",
                 "shasum": ""
             },
             "require": {
@@ -1708,7 +1708,7 @@
             ],
             "support": {
                 "issues": "https://github.com/apioo/psx-api/issues",
-                "source": "https://github.com/apioo/psx-api/tree/v8.0.1"
+                "source": "https://github.com/apioo/psx-api/tree/v8.0.9"
             },
             "funding": [
                 {
@@ -1724,26 +1724,26 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-13T19:20:21+00:00"
+            "time": "2026-12-19T20:25:26+00:00"
         },
         {
             "name": "psx/data",
-            "version": "v8.0.0",
+            "version": "v8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/apioo/psx-data.git",
-                "reference": "1bd07e044aa64c3d810a25f6420dd3e81fb3a9c9"
+                "reference": "fd0871bd0e9e0cbe26ba74adab9fdd5fc2e06d21"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/apioo/psx-data/zipball/1bd07e044aa64c3d810a25f6420dd3e81fb3a9c9",
-                "reference": "1bd07e044aa64c3d810a25f6420dd3e81fb3a9c9",
+                "url": "https://api.github.com/repos/apioo/psx-data/zipball/fd0871bd0e9e0cbe26ba74adab9fdd5fc2e06d21",
+                "reference": "fd0871bd0e9e0cbe26ba74adab9fdd5fc2e06d21",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
                 "php": ">=8.0",
-                "psx/datetime": "^3.0",
+                "psx/datetime": "^3.2",
                 "psx/http": "^4.0",
                 "psx/json": "^3.0",
                 "psx/model": "^5.0",
@@ -1783,7 +1783,7 @@
             ],
             "support": {
                 "issues": "https://github.com/apioo/psx-data/issues",
-                "source": "https://github.com/apioo/psx-data/tree/v8.0.0"
+                "source": "https://github.com/apioo/psx-data/tree/v8.1.0"
             },
             "funding": [
                 {
@@ -1799,20 +1799,20 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-05T20:04:19+00:00"
+            "time": "2026-12-19T19:25:17+00:00"
         },
         {
             "name": "psx/datetime",
-            "version": "v3.1.0",
+            "version": "v3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/apioo/psx-datetime.git",
-                "reference": "a03fd413e53294cb291369a27539accb4bdb4555"
+                "reference": "1008e3cb797900de843cc42bdb4cbdd28cf1be53"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/apioo/psx-datetime/zipball/a03fd413e53294cb291369a27539accb4bdb4555",
-                "reference": "a03fd413e53294cb291369a27539accb4bdb4555",
+                "url": "https://api.github.com/repos/apioo/psx-datetime/zipball/1008e3cb797900de843cc42bdb4cbdd28cf1be53",
+                "reference": "1008e3cb797900de843cc42bdb4cbdd28cf1be53",
                 "shasum": ""
             },
             "require": {
@@ -1851,7 +1851,7 @@
             ],
             "support": {
                 "issues": "https://github.com/apioo/psx-datetime/issues",
-                "source": "https://github.com/apioo/psx-datetime/tree/v3.1.0"
+                "source": "https://github.com/apioo/psx-datetime/tree/v3.2.0"
             },
             "funding": [
                 {
@@ -1867,7 +1867,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2025-12-13T18:55:43+00:00"
+            "time": "2026-12-19T19:03:27+00:00"
         },
         {
             "name": "psx/engine",
@@ -1936,16 +1936,16 @@
         },
         {
             "name": "psx/framework",
-            "version": "v8.3.2",
+            "version": "v8.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/apioo/psx-framework.git",
-                "reference": "79fe0b944456f1319798683bfe1b6c502dd9bfa4"
+                "reference": "7e6a2d0fc73a1814d6aae9df5446009939d469b6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/apioo/psx-framework/zipball/79fe0b944456f1319798683bfe1b6c502dd9bfa4",
-                "reference": "79fe0b944456f1319798683bfe1b6c502dd9bfa4",
+                "url": "https://api.github.com/repos/apioo/psx-framework/zipball/7e6a2d0fc73a1814d6aae9df5446009939d469b6",
+                "reference": "7e6a2d0fc73a1814d6aae9df5446009939d469b6",
                 "shasum": ""
             },
             "require": {
@@ -1957,6 +1957,7 @@
                 "psr/log": "^1.0|^2.0|^3.0",
                 "psx/api": "^8.0",
                 "psx/data": "^8.0",
+                "psx/datetime": "^3.2",
                 "psx/engine": "^2.0",
                 "psx/http": "^4.0",
                 "psx/json": "^3.0",
@@ -2011,7 +2012,7 @@
             ],
             "support": {
                 "issues": "https://github.com/apioo/psx-framework/issues",
-                "source": "https://github.com/apioo/psx-framework/tree/v8.3.2"
+                "source": "https://github.com/apioo/psx-framework/tree/v8.3.3"
             },
             "funding": [
                 {
@@ -2027,7 +2028,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-12T19:23:17+00:00"
+            "time": "2026-12-19T19:54:24+00:00"
         },
         {
             "name": "psx/http",
@@ -2502,24 +2503,24 @@
         },
         {
             "name": "psx/schema",
-            "version": "v8.0.5",
+            "version": "v8.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/apioo/psx-schema.git",
-                "reference": "8694993bdb18d2cf5c43ba1abbe85ac73ebdcf23"
+                "reference": "157ea91689d73564d201dc2de500390c6f6fbe21"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/apioo/psx-schema/zipball/8694993bdb18d2cf5c43ba1abbe85ac73ebdcf23",
-                "reference": "8694993bdb18d2cf5c43ba1abbe85ac73ebdcf23",
+                "url": "https://api.github.com/repos/apioo/psx-schema/zipball/157ea91689d73564d201dc2de500390c6f6fbe21",
+                "reference": "157ea91689d73564d201dc2de500390c6f6fbe21",
                 "shasum": ""
             },
             "require": {
                 "nikic/php-parser": "^4.0|^5.0",
                 "php": ">=8.4",
-                "phpdocumentor/type-resolver": "^1.0",
+                "phpdocumentor/type-resolver": "^1.0|^2.0",
                 "psr/cache": "^1.0|^2.0|^3.0",
-                "psx/datetime": "^3.0",
+                "psx/datetime": "^3.2",
                 "psx/http": "^4.0",
                 "psx/json": "^3.0",
                 "psx/record": "^3.0",
@@ -2560,7 +2561,7 @@
             ],
             "support": {
                 "issues": "https://github.com/apioo/psx-schema/issues",
-                "source": "https://github.com/apioo/psx-schema/tree/v8.0.5"
+                "source": "https://github.com/apioo/psx-schema/tree/v8.1.2"
             },
             "funding": [
                 {
@@ -2576,7 +2577,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-13T19:54:22+00:00"
+            "time": "2026-12-19T22:49:16+00:00"
         },
         {
             "name": "psx/sql",
@@ -6430,16 +6431,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/2b7fbfe19db684d368a8543aa6c36cca915a1c65",
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65",
                 "shasum": ""
             },
             "require": {
@@ -6494,7 +6495,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -6506,7 +6507,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00"
+            "time": "2026-12-19T18:43:43+00:00"
         }
     ],
     "packages-dev": [
