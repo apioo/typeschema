@@ -20,6 +20,8 @@ class Specification extends ControllerAbstract
     {
         $data = [
             'title' => 'Specification | TypeSchema',
+            'description' => 'The TypeSchema specification: a JSON format to describe data models with structs, maps, arrays, generics and references.',
+            'keywords' => 'TypeSchema specification, JSON format, data model, struct, map, array, generics, reference, discriminator',
             'method' => explode('::', __METHOD__),
         ];
 

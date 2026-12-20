@@ -20,6 +20,8 @@ class Ecosystem extends ControllerAbstract
     {
         $data = [
             'title' => 'Ecosystem | TypeSchema',
+            'description' => 'Libraries and projects around TypeSchema: models, reflection libraries, Docker image, GitHub Action and editor.',
+            'keywords' => 'TypeSchema ecosystem, model libraries, reflection, Docker, GitHub Action, TypeHub, SDKgen',
             'method' => explode('::', __METHOD__),
         ];
 

@@ -1,31 +1,44 @@
-
 <?php include __DIR__ . '/../inc/header.php'; ?>
+<?php
+// highlight.js uses a different name for Visual Basic
+$language = $type === 'visualbasic' ? 'vbnet' : $type;
+?>
 
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item active" aria-current="page"><a href="<?php echo $url; ?>">TypeSchema</a> / <a href="<?php echo $router->getAbsolutePath([\App\Controller\Integration::class, 'show']); ?>">Integration</a> / <?php echo $typeName; ?></li>
-  </ol>
-</nav>
-
-<div class="container">
-  <h1 class="display-4"><?php echo $typeName; ?> Integration</h1>
-  <div class="mt-3 mb-3"><?php echo $description; ?></div>
-  <div class="row">
-    <div class="col-6">
-      <div class="psx-object">
-        <h1>DTO</h1>
-        <div class="example-box"><pre><code class="<?php echo $type; ?>"><?php echo htmlspecialchars($dto); ?></code></pre></div>
-      </div>
-    </div>
-    <div class="col-6">
-      <div class="psx-object">
-        <h1>Integration</h1>
-        <div class="example-box"><pre><code class="<?php echo $type; ?>"><?php echo htmlspecialchars($integration); ?></code></pre></div>
-      </div>
+<section class="section hero-site">
+  <div class="container">
+    <p class="is-size-7 mb-2"><a href="<?php echo $url; ?>">TypeSchema</a> / <a href="<?php echo $router->getAbsolutePath([\App\Controller\Integration::class, 'show']); ?>">Integration</a></p>
+    <h1 class="title is-2"><?php echo $typeName; ?> Integration</h1>
+    <div class="buttons">
+<?php foreach ($types as $key => $label): ?>
+      <a class="button is-small<?php echo $key === $type ? ' is-link' : ''; ?>"<?php echo $key === $type ? ' aria-current="page"' : ''; ?> href="<?php echo $router->getAbsolutePath([\App\Controller\Integration::class, 'showType'], ['type' => $key]); ?>"><?php echo $label; ?></a>
+<?php endforeach; ?>
     </div>
   </div>
-</div>
+</section>
 
-<script>window.addEventListener('load', function() { hljs.highlightAll() });</script>
+<section class="section site-section">
+  <div class="container">
+    <div class="content site-narrow"><?php echo $intro; ?></div>
+    <div class="columns">
+      <div class="column">
+        <h2 class="title is-5">DTO</h2>
+        <figure class="code-file is-auto">
+          <figcaption><span>Student</span><span>generated</span></figcaption>
+          <pre><code class="language-<?php echo $language; ?>"><?php echo htmlspecialchars($dto); ?></code></pre>
+        </figure>
+      </div>
+      <div class="column">
+        <h2 class="title is-5">Integration</h2>
+        <figure class="code-file is-auto">
+          <figcaption><span>Read and write JSON</span><span>your code</span></figcaption>
+          <pre><code class="language-<?php echo $language; ?>"><?php echo htmlspecialchars($integration); ?></code></pre>
+        </figure>
+      </div>
+    </div>
+    <div class="typeschema-edit">
+      <a href="https://github.com/apioo/typeschema/tree/master/www/resources/template/integration">Edit this page</a>
+    </div>
+  </div>
+</section>
 
 <?php include __DIR__ . '/../inc/footer.php'; ?>

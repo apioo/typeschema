@@ -20,6 +20,8 @@ class History extends ControllerAbstract
     {
         $data = [
             'title' => 'History | TypeSchema',
+            'description' => 'Why TypeSchema was created, how it evolved from a JSON Schema subset into its own type system and how it differs from JSON Schema.',
+            'keywords' => 'TypeSchema history, JSON Schema difference, type safety, design principles, code generation',
             'method' => explode('::', __METHOD__),
         ];
 

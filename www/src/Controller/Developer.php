@@ -20,6 +20,8 @@ class Developer extends ControllerAbstract
     {
         $data = [
             'title' => 'Developer | TypeSchema',
+            'description' => 'Guidelines for developers on how to build a TypeSchema code generator: parsing, type definitions and references.',
+            'keywords' => 'TypeSchema developer, code generator, parser, type definitions, references',
             'method' => explode('::', __METHOD__),
         ];
 

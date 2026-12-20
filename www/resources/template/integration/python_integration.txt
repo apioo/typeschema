@@ -1,3 +1,5 @@
+from pathlib import Path
+
 input = Path('input.json').read_text()
 
 student = Student.model_validate_json(input)

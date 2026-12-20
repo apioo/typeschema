@@ -24,6 +24,8 @@ class OpenAPI extends ControllerAbstract
     {
         $data = [
             'title' => 'OpenAPI migration | TypeSchema',
+            'description' => 'Migrate an existing OpenAPI specification to TypeSchema to reuse its data models for code generation.',
+            'keywords' => 'OpenAPI to TypeSchema, OpenAPI migration, schema converter, data models',
             'method' => explode('::', __METHOD__),
             'schema' => $this->getSchema()
         ];
@@ -37,18 +39,24 @@ class OpenAPI extends ControllerAbstract
     public function migrate(Generate $generate): mixed
     {
         $schema = $generate->getSchema() ?? throw new \RuntimeException('Provided no schema');
+        $input = $schema;
+        $output = null;
+        $error = null;
 
         try {
-            $output = (new \PSX\Api\Transformer\OpenAPI())->transform(json_decode($schema));
+            $output = (new \PSX\Api\Transformer\OpenAPI())->transform(json_decode($schema, flags: JSON_THROW_ON_ERROR));
         } catch (\Throwable $e) {
-            $output = $e->getMessage();
+            $error = $e->getMessage();
         }
 
         $data = [
             'title' => 'OpenAPI migration | TypeSchema',
+            'description' => 'Migrate an existing OpenAPI specification to TypeSchema to reuse its data models for code generation.',
+            'keywords' => 'OpenAPI to TypeSchema, OpenAPI migration, schema converter, data models',
             'method' => explode('::', __METHOD__),
-            'schema' => $this->getSchema(),
-            'output' => json_encode($output, JSON_PRETTY_PRINT),
+            'schema' => $input,
+            'output' => $error === null ? json_encode($output, JSON_PRETTY_PRINT) : null,
+            'error' => $error,
         ];
 
         $templateFile = __DIR__ . '/../../../resources/template/tools/openapi.php';

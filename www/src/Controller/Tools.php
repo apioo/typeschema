@@ -20,6 +20,8 @@ class Tools extends ControllerAbstract
     {
         $data = [
             'title' => 'Tools | TypeSchema',
+            'description' => 'Online tools to migrate JSON, JSON Schema and OpenAPI to TypeSchema and to generate a changelog.',
+            'keywords' => 'TypeSchema tools, migration, JSON Schema, OpenAPI, changelog',
             'method' => explode('::', __METHOD__),
         ];
 

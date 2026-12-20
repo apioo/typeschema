@@ -11,6 +11,7 @@ use PSX\Framework\Http\Writer\Template;
 use PSX\Framework\Loader\ReverseRouter;
 use PSX\Http\Exception\BadRequestException;
 use PSX\Schema\Generator\Code\Chunks;
+use PSX\Schema\Exception\GeneratorException;
 use PSX\Schema\Generator\Config;
 use PSX\Schema\Generator\FileAwareInterface;
 use PSX\Schema\GeneratorFactory;
@@ -37,7 +38,12 @@ class Example extends ControllerAbstract
             foreach ($examples as $key => $example) {
                 $examples[$key]['schema'] = file_get_contents($example['file']);
                 $config = $example['config'][$type] ?? [];
-                $examples[$key]['types'][$type] = $this->convert($type, $example['file'], $config['namespace'] ?? null, $config['mapping'] ?? null);
+                try {
+                    $examples[$key]['types'][$type] = $this->convert($type, $example['file'], $config['namespace'] ?? null, $config['mapping'] ?? null);
+                } catch (GeneratorException) {
+                    // some targets can not represent every schema, i.e. strict JSON Schema does not support maps
+                    $examples[$key]['types'][$type] = null;
+                }
             }
 
             $item->expiresAfter(null);
@@ -47,12 +53,20 @@ class Example extends ControllerAbstract
             $examples = $item->get();
         }
 
+        $types = [];
+        foreach (GeneratorFactory::getPossibleTypes() as $possibleType) {
+            $types[$possibleType] = TypeName::getDisplayName($possibleType);
+        }
+
         $data = [
             'title' => TypeName::getDisplayName($type) . ' Example | TypeSchema',
+            'description' => 'TypeSchema examples with the generated ' . TypeName::getDisplayName($type) . ' code: structs, inheritance, references, maps, discriminators and generics.',
+            'keywords' => 'TypeSchema, ' . TypeName::getDisplayName($type) . ', code generation, examples, DTO, inheritance, generics',
             'method' => explode('::', __METHOD__),
             'parameters' => ['type' => $type],
             'type' => TypeName::getDisplayName($type),
             'examples' => $examples,
+            'types' => $types,
         ];
 
         $templateFile = __DIR__ . '/../../resources/template/example.php';

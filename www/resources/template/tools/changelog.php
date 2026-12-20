@@ -1,51 +1,58 @@
-
 <?php include __DIR__ . '/../inc/header.php'; ?>
+<?php
+$heading = 'Changelog';
+$intro = 'Generate a changelog between two TypeSchema versions.';
+include __DIR__ . '/_hero.php';
 
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item active" aria-current="page"><a href="<?php echo $url; ?>">TypeSchema</a> / <a href="<?php echo $router->getAbsolutePath([\App\Controller\Tools::class, 'show']); ?>">Tools</a> / Changelog</li>
-  </ol>
-</nav>
+$levels = [
+    \PSX\Schema\Inspector\SemVer::MAJOR => ['MAJOR', 'is-danger'],
+    \PSX\Schema\Inspector\SemVer::MINOR => ['MINOR', 'is-info'],
+    \PSX\Schema\Inspector\SemVer::PATCH => ['PATCH', 'is-success'],
+];
+?>
 
-<div class="container">
-  <h1 class="display-4">Changelog</h1>
-  <p class="lead">Through this form you can generate a changelog between two TypeSchema versions.</p>
-  <hr>
-  <form method="post">
-  <div class="row">
-    <div class="col-6">
-      <div class="form-group">
-        <label for="left">Left</label>
-        <textarea id="left" name="left" rows="18" class="form-control"><?php echo htmlspecialchars($left); ?></textarea>
+<section class="section site-section">
+  <div class="container">
+    <form method="post">
+      <div class="columns">
+<?php foreach (['left' => ['Old version', $left], 'right' => ['New version', $right]] as $name => [$label, $value]): ?>
+        <div class="column">
+          <div class="field">
+            <label class="label" for="<?php echo $name; ?>"><?php echo $label; ?></label>
+            <div class="control">
+              <textarea id="<?php echo $name; ?>" name="<?php echo $name; ?>" rows="20" class="textarea" spellcheck="false" required><?php echo htmlspecialchars($value); ?></textarea>
+            </div>
+          </div>
+        </div>
+<?php endforeach; ?>
       </div>
+      <button type="submit" class="button is-link">Generate</button>
+    </form>
+
+<?php if (isset($error)): ?>
+    <div class="notification is-danger is-light mt-5" role="alert"><?php echo htmlspecialchars($error); ?></div>
+<?php elseif (isset($generated)): ?>
+    <h2 class="title is-4 mt-6">Changes</h2>
+<?php if (empty($messages)): ?>
+    <div class="notification">No changes found.</div>
+<?php else: ?>
+    <div class="table-container">
+      <table class="table is-fullwidth is-hoverable">
+        <tbody>
+<?php foreach ($messages as [$level, $message]): ?>
+<?php if (isset($levels[$level])): ?>
+          <tr>
+            <td class="is-narrow"><span class="tag <?php echo $levels[$level][1]; ?>"><?php echo $levels[$level][0]; ?></span></td>
+            <td><?php echo htmlspecialchars($message); ?></td>
+          </tr>
+<?php endif; ?>
+<?php endforeach; ?>
+        </tbody>
+      </table>
     </div>
-    <div class="col-6">
-      <div class="form-group">
-        <label for="right">Right</label>
-        <textarea id="right" name="right" rows="18" class="form-control"><?php echo htmlspecialchars($right); ?></textarea>
-      </div>
-    </div>
+<?php endif; ?>
+<?php endif; ?>
   </div>
-  <input type="submit" value="Generate" class="btn btn-primary">
-  </form>
-  <div class="row">
-    <div class="col-12">
-      <br>
-      <div class="alert alert-primary">
-      <ul>
-        <?php foreach ($messages as $row): ?>
-        <?php if ($row[0] === \PSX\Schema\Inspector\SemVer::MAJOR): ?>
-        <li>[MAJOR]: <?php echo $row[1]; ?></li>
-        <?php elseif ($row[0] === \PSX\Schema\Inspector\SemVer::MINOR): ?>
-        <li>[MINOR]: <?php echo $row[1]; ?></li>
-        <?php elseif ($row[0] === \PSX\Schema\Inspector\SemVer::PATCH): ?>
-        <li>[PATCH]: <?php echo $row[1]; ?></li>
-        <?php endif; ?>
-        <?php endforeach; ?>
-      </ul>
-      </div>
-    </div>
-  </div>
-</div>
+</section>
 
 <?php include __DIR__ . '/../inc/footer.php'; ?>

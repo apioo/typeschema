@@ -24,6 +24,8 @@ class Json extends ControllerAbstract
     {
         $data = [
             'title' => 'JSON migration | TypeSchema',
+            'description' => 'Generate a TypeSchema from existing JSON data as a starting point for your data model.',
+            'keywords' => 'JSON to TypeSchema, generate schema from JSON, schema migration, data model',
             'method' => explode('::', __METHOD__),
             'schema' => $this->getSchema()
         ];
@@ -37,11 +39,14 @@ class Json extends ControllerAbstract
     public function migrate(Generate $generate): mixed
     {
         $schema = $generate->getSchema() ?? throw new \RuntimeException('Provided no schema');
+        $input = $schema;
+        $output = null;
+        $error = null;
 
         try {
             $definitions = [];
             $root = new \stdClass();
-            $schema = $this->transform(json_decode($schema), $definitions);
+            $schema = $this->transform(json_decode($schema, flags: JSON_THROW_ON_ERROR), $definitions);
 
             if (count($definitions) > 0) {
                 $root->definitions = (object) $definitions;
@@ -53,14 +58,17 @@ class Json extends ControllerAbstract
 
             $output = $root;
         } catch (\Throwable $e) {
-            $output = $e->getMessage();
+            $error = $e->getMessage();
         }
 
         $data = [
             'title' => 'JSON migration | TypeSchema',
+            'description' => 'Generate a TypeSchema from existing JSON data as a starting point for your data model.',
+            'keywords' => 'JSON to TypeSchema, generate schema from JSON, schema migration, data model',
             'method' => explode('::', __METHOD__),
-            'schema' => $this->getSchema(),
-            'output' => json_encode($output, JSON_PRETTY_PRINT)
+            'schema' => $input,
+            'output' => $error === null ? json_encode($output, JSON_PRETTY_PRINT) : null,
+            'error' => $error
         ];
 
         $templateFile = __DIR__ . '/../../../resources/template/tools/json.php';

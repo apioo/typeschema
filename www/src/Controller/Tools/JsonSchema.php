@@ -24,6 +24,8 @@ class JsonSchema extends ControllerAbstract
     {
         $data = [
             'title' => 'JSON Schema migration | TypeSchema',
+            'description' => 'Migrate an existing JSON Schema to TypeSchema and use it for clean code generation.',
+            'keywords' => 'JSON Schema to TypeSchema, JSON Schema migration, schema converter, code generation',
             'method' => explode('::', __METHOD__),
             'schema' => $this->getSchema()
         ];
@@ -37,18 +39,24 @@ class JsonSchema extends ControllerAbstract
     public function migrate(Generate $generate): mixed
     {
         $schema = $generate->getSchema() ?? throw new \RuntimeException('Provided no schema');
+        $input = $schema;
+        $output = null;
+        $error = null;
 
         try {
-            $output = (new \PSX\Schema\Transformer\JsonSchema())->transform(json_decode($schema));
+            $output = (new \PSX\Schema\Transformer\JsonSchema())->transform(json_decode($schema, flags: JSON_THROW_ON_ERROR));
         } catch (\Throwable $e) {
-            $output = $e->getMessage();
+            $error = $e->getMessage();
         }
 
         $data = [
             'title' => 'JSON Schema migration | TypeSchema',
+            'description' => 'Migrate an existing JSON Schema to TypeSchema and use it for clean code generation.',
+            'keywords' => 'JSON Schema to TypeSchema, JSON Schema migration, schema converter, code generation',
             'method' => explode('::', __METHOD__),
-            'schema' => $this->getSchema(),
-            'output' => json_encode($output, JSON_PRETTY_PRINT)
+            'schema' => $input,
+            'output' => $error === null ? json_encode($output, JSON_PRETTY_PRINT) : null,
+            'error' => $error
         ];
 
         $templateFile = __DIR__ . '/../../../resources/template/tools/jsonschema.php';

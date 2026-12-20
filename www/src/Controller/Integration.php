@@ -21,22 +21,12 @@ class Integration extends ControllerAbstract
     #[Path('/integration')]
     public function show(): mixed
     {
-        $types = [];
-        foreach (GeneratorFactory::getPossibleTypes() as $type) {
-            $dtoFile = __DIR__ . '/../../resources/template/integration/' . $type . '_dto.txt';
-            $integrationFile = __DIR__ . '/../../resources/template/integration/' . $type . '_integration.txt';
-
-            if (!is_file($dtoFile) || !is_file($integrationFile)) {
-                continue;
-            }
-
-            $types[$type] = TypeName::getDisplayName($type);
-        }
-
         $data = [
             'title' => 'Integration | TypeSchema',
+            'description' => 'How to read and write JSON with the DTOs generated from TypeSchema in C#, Go, Java, PHP, Python, Rust, TypeScript and Visual Basic.',
+            'keywords' => 'TypeSchema integration, DTO, JSON serialization, C#, Go, Java, PHP, Python, Rust, TypeScript, Visual Basic',
             'method' => explode('::', __METHOD__),
-            'types' => array_chunk($types, (int) ceil(count($types) / 2), true),
+            'types' => $this->getTypes(),
         ];
 
         $templateFile = __DIR__ . '/../../resources/template/integration.php';
@@ -61,16 +51,36 @@ class Integration extends ControllerAbstract
 
         $data = [
             'title' => TypeName::getDisplayName($type) . ' Integration | TypeSchema',
+            'description' => 'Read raw JSON into a generated ' . TypeName::getDisplayName($type) . ' DTO and transform it back into JSON with TypeSchema.',
+            'keywords' => 'TypeSchema, ' . TypeName::getDisplayName($type) . ', integration, DTO, JSON serialization, deserialization',
             'method' => explode('::', __METHOD__),
             'parameters' => ['type' => $type],
             'dto' => file_get_contents($dtoFile),
             'integration' => file_get_contents($integrationFile),
-            'description' => is_file($descriptionFile) ? file_get_contents($descriptionFile) : '',
+            'intro' => is_file($descriptionFile) ? file_get_contents($descriptionFile) : '',
             'type' => $type,
             'typeName' => TypeName::getDisplayName($type),
+            'types' => $this->getTypes(),
         ];
 
         $templateFile = __DIR__ . '/../../resources/template/integration/detail.php';
         return new Template($data, $templateFile, $this->reverseRouter);
+    }
+
+    private function getTypes(): array
+    {
+        $types = [];
+        foreach (GeneratorFactory::getPossibleTypes() as $type) {
+            $dtoFile = __DIR__ . '/../../resources/template/integration/' . $type . '_dto.txt';
+            $integrationFile = __DIR__ . '/../../resources/template/integration/' . $type . '_integration.txt';
+
+            if (!is_file($dtoFile) || !is_file($integrationFile)) {
+                continue;
+            }
+
+            $types[$type] = TypeName::getDisplayName($type);
+        }
+
+        return $types;
     }
 }

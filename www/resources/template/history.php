@@ -1,74 +1,150 @@
-
 <?php include __DIR__ . '/inc/header.php'; ?>
+<?php
+$specification = $router->getAbsolutePath([\App\Controller\Specification::class, 'show']);
 
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item active" aria-current="page"><a href="<?php echo $url; ?>">TypeSchema</a> / History</li>
-  </ol>
-</nav>
+$contents = [
+    'origin' => '1. Origin',
+    'evolution' => '2. Evolution',
+    'type-safety' => '3. Type safety',
+    'design' => '4. Design principles',
+    'json-schema' => '5. Relation to JSON Schema',
+    'feedback' => '6. Feedback',
+];
 
-<div class="container">
-  <h1 class="display-4">History</h1>
-  <p class="lead">TypeSchema has evolved while developing a new Swagger/OpenAPI code generator.
-    During this development process we have noticed many <a href="https://chriskapp.medium.com/discussion-about-json-payloads-and-code-generation-8d60bc8fd94e">problems</a>
-    which a <a href="https://chriskapp.medium.com/the-benefits-of-code-generation-and-the-problems-of-the-openapi-spec-ec8d75669e04">code generator</a> needs to solve in
-    order to generate clean code. We have tried to solve those problems and over time TypeSchema has evolved into a separate specification which describes JSON payloads
-    and is optimized for code generation.</p>
+// period, title, description
+$milestones = [
+    ['2019', 'A subset of JSON Schema', 'The format started under the name TypeJsonSchema and restricted JSON Schema to keywords with a deterministic meaning. It was soon renamed to TypeSchema, and every TypeSchema document was still a valid JSON Schema.'],
+    ['2019 &ndash; 2020', 'Concepts for data models', 'Generics and imports of other documents were added, and JSON Pointer syntax was removed from references. An <code>extends</code> keyword made inheritance explicit.'],
+    ['2024', 'An independent type system', 'The specification was redesigned around explicit types such as <code>struct</code>, <code>map</code>, <code>array</code> and <code>reference</code>. Inheritance and polymorphism are expressed through <code>parent</code>, <code>discriminator</code> and <code>mapping</code>. Compatibility with JSON Schema was given up in favour of an unambiguous model, which TypeSchema also uses to describe itself.'],
+];
+?>
 
-  <h2>Type-safe programming languages</h2>
-  <p>If we look at the history of programming languages we see a trend towards type-safety. Besides strongly typed programming languages
-  like Java, C# and Go which are automatically type-safe also weakly typed languages have added support for more type-safety, like i.e.
-  PHP, Python and even Ruby which have all improved and added support for type-hints, for JavaScript Microsoft has even developed
-  <a href="https://www.typescriptlang.org/">TypeScript</a> which adds type-safety to JavaScript.</p>
+<section class="section">
+  <div class="container">
+    <div class="columns is-variable is-6">
+      <aside class="column is-3">
+        <nav class="menu spec-toc" aria-label="Table of contents">
+          <p class="menu-label">Contents</p>
+          <ul class="menu-list">
+<?php foreach ($contents as $anchor => $label): ?>
+            <li><a href="#<?php echo $anchor; ?>"><?php echo $label; ?></a></li>
+<?php endforeach; ?>
+          </ul>
+        </nav>
+      </aside>
 
-  <p>A big reason for this trend is that type-safe applications make it easier to find or prevent bugs.
-  Since at you code you always have explicit properties which you can access and in case the schema changes your will directly
-  get an error, that the property no longer exist.</p>
+      <div class="column is-9">
+        <article class="content spec">
+          <h1 class="title">History</h1>
+          <p class="subtitle">Why TypeSchema exists and how it has evolved.</p>
 
-  <p>TypeSchema can help you to build those type-safe applications by automatically generating clean DTOs to represent JSON payload.</p>
+          <section id="origin">
+            <h2>1. Origin</h2>
+            <p>TypeSchema originates from the development of a code generator for Swagger/OpenAPI. This work exposed
+              a number of <a href="https://chriskapp.medium.com/discussion-about-json-payloads-and-code-generation-8d60bc8fd94e">problems with JSON payloads</a>
+              which a <a href="https://chriskapp.medium.com/the-benefits-of-code-generation-and-the-problems-of-the-openapi-spec-ec8d75669e04">code generator</a>
+              has to solve in order to produce clean code.</p>
+            <p>Most of these problems are not specific to a single generator. They result from describing data with a
+              language which was designed for a different purpose. The solutions therefore grew into a separate
+              specification which describes JSON payloads and is optimized for code generation.</p>
+          </section>
 
-  <h2>Thought model</h2>
-  <p>TypeSchema has a specific thought model which fits perfectly with classical OOP languages like Java, C#, PHP or TypeScript.
-    But it supports also languages like Go, which have a different approach. In this case the generator will try to apply these concepts on
-  generation so that you can still use them at the specification. For example Go does not support inheritance, in this case the code generator
-  copies all inherited properties into the structure.</p>
+          <section id="evolution">
+            <h2>2. Evolution</h2>
+            <p>The specification has moved step by step from constraining JSON documents towards modelling types.</p>
+            <table>
+              <thead>
+                <tr><th>Period</th><th>Development</th></tr>
+              </thead>
+              <tbody>
+<?php foreach ($milestones as [$period, $title, $description]): ?>
+                <tr>
+                  <td><?php echo $period; ?></td>
+                  <td><strong><?php echo $title; ?></strong><br><?php echo $description; ?></td>
+                </tr>
+<?php endforeach; ?>
+              </tbody>
+            </table>
+          </section>
 
-  <ul>
-    <li>TypeSchema is designed to model data structures</li>
-    <li>TypeSchema abstracts OOP concepts like inheritance, polymorphism and generics</li>
-    <li>TypeSchema encourages code-first, this means it is easy possible to generate a TypeSchema through reflection without additional annotations</li>
-    <li>TypeSchema has no keywords to validate data</li>
-  </ul>
+          <section id="type-safety">
+            <h2>3. Type safety</h2>
+            <p>Programming languages show a clear trend towards type safety. Java, C# and Go are statically typed by
+              design, while dynamic languages have added support for type declarations: PHP, Python and Ruby offer
+              type hints or signatures, and <a href="https://www.typescriptlang.org/">TypeScript</a> brings static types to JavaScript.</p>
+            <p>The main reason is that typed applications make defects easier to find and to prevent. Code accesses
+              explicitly declared properties, so if a schema changes and a property no longer exists, this is reported
+              as an error before it reaches production.</p>
+            <p>TypeSchema supports this approach by generating clean data transfer objects (DTOs) which represent the
+              JSON payloads of an application.</p>
+          </section>
 
-  <h2>What is the difference to JSON Schema?</h2>
-  <p>JSON Schema is a <a href="https://modern-json-schema.com/json-schema-is-a-constraint-system">constraint system</a>
-    which is designed to validate JSON data. Such a constraint system is not great for code generation, with TypeSchema
-    our focus is to model data to be able to generate high quality code.</p>
+          <section id="design">
+            <h2>4. Design principles</h2>
+            <p>The thought model of TypeSchema fits classical object-oriented languages like Java, C#, PHP or TypeScript.
+              Languages with a different approach are supported as well: the code generator translates a concept into
+              the means of the target language. Go, for example, has no inheritance, so all inherited properties are
+              copied into the structure.</p>
+            <ul>
+              <li><strong>Data modelling:</strong> TypeSchema is designed to describe data structures.</li>
+              <li><strong>Object-oriented concepts:</strong> inheritance, polymorphism and generics are part of the <a href="<?php echo $specification; ?>">specification</a>.</li>
+              <li><strong>Code first:</strong> a TypeSchema can be derived from existing classes through reflection, without additional annotations.</li>
+              <li><strong>No validation:</strong> there are no keywords to constrain or validate data.</li>
+            </ul>
+          </section>
 
-  <p>For code generators it is difficult to work with JSON Schema since it is designed to validate JSON data. In JSON
-    Schema you dont need to provide any keywords i.e. <code>{}</code> is a valid JSON Schema which basically allows every
-    value and the defined keywords are applied based on the actual data. This means you can interpret a schema only if you
-    have also the actual data. A code generator on the other hand needs to determine a concrete type of a schema without
-    the actual data.</p>
+          <section id="json-schema">
+            <h2>5. Relation to JSON Schema</h2>
+            <p>JSON Schema is a <a href="https://modern-json-schema.com/json-schema-is-a-constraint-system">constraint system</a>
+              designed to validate JSON data. TypeSchema is a type system designed to model data, from which code can be generated.</p>
 
-  <p>JSON Schema has many keywords which contain logic like <code>dependencies</code>, <code>not</code>,
-    <code>if/then/else</code> which are basically not needed for code generators and really complicates building them.</p>
+            <h3>Types must be known without data</h3>
+            <p>JSON Schema requires no keywords at all: <code>{}</code> is a valid schema which allows every value, and
+              keywords apply depending on the actual data. A schema can therefore often only be interpreted together
+              with that data. A code generator, however, has to determine a concrete type from the schema alone.</p>
 
-  <p>TypeSchema does not work with JSON pointer. In TypeSchema you reference every type simply by the name i.e.
-    <code>Student</code>. In JSON Schema you need to provide the path i.e. <code>#/definitions/Student</code> to the
-    schema. In TypeSchema you can also reference only local types. If you want to import a remote schema you need to
-    explicit declare it via <code>import</code>.</p>
+            <h3>No validation logic</h3>
+            <p>Keywords such as <code>dependencies</code>, <code>not</code> or <code>if/then/else</code> express logic
+              which a type declaration does not need, and which makes code generators considerably harder to build.</p>
 
-  <h2>I have a problem with the generated code?</h2>
-  <p>In case there are problems with the generated code you can always create an issue at our <a href="https://github.com/apioo/typeschema">repository</a>.</p>
+            <h3>References by name</h3>
+            <p>JSON Schema references a type through a JSON Pointer, TypeSchema simply by its name. Types of other
+              documents are only available if they are explicitly declared through <code>import</code>.</p>
+            <div class="columns">
+              <div class="column">
+                <figure class="code-file">
+                  <figcaption><span>JSON Schema</span></figcaption>
+                  <pre><code class="language-json">{
+  "$ref": "#/definitions/Student"
+}</code></pre>
+                </figure>
+              </div>
+              <div class="column">
+                <figure class="code-file">
+                  <figcaption><span>TypeSchema</span></figcaption>
+                  <pre><code class="language-json">{
+  "type": "reference",
+  "target": "Student"
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+          </section>
 
-  <h2>I have a question regarding the project?</h2>
-  <p>You can <a href="https://www.apioo.de/en/contact">contact us</a> directly in case you have a question regarding
-  the project, or you can also take a look at our <a href="https://github.com/apioo/typeschema">repository</a>.</p>
+          <section id="feedback">
+            <h2>6. Feedback</h2>
+            <p>If you encounter a problem with the generated code, please create an issue in our
+              <a href="https://github.com/apioo/typeschema">repository</a>. For questions regarding the project you can
+              also <a href="https://www.apioo.de/en/contact">contact us</a> directly.</p>
+          </section>
+        </article>
 
-  <div class="typeschema-edit">
-    <a href="https://github.com/apioo/typeschema/blob/master/www/resources/template/<?php echo pathinfo(__FILE__, PATHINFO_BASENAME); ?>"><i class="bi bi-pencil"></i> Edit this page</a>
+        <div class="typeschema-edit">
+          <a href="https://github.com/apioo/typeschema/blob/master/www/resources/template/<?php echo pathinfo(__FILE__, PATHINFO_BASENAME); ?>">Edit this page</a>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
 <?php include __DIR__ . '/inc/footer.php'; ?>

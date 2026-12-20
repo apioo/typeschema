@@ -10,7 +10,6 @@ use PSX\Framework\Controller\ControllerAbstract;
 use PSX\Framework\Http\Writer\Template;
 use PSX\Framework\Loader\ReverseRouter;
 use PSX\Schema\Inspector\ChangelogGenerator;
-use PSX\Schema\Inspector\SemVer;
 use PSX\Schema\Parser\TypeSchema;
 use PSX\Schema\SchemaManagerInterface;
 
@@ -26,6 +25,8 @@ class Changelog extends ControllerAbstract
     {
         $data = [
             'title' => 'Changelog | TypeSchema',
+            'description' => 'Compare two TypeSchema versions and generate a changelog which lists every change as major, minor or patch.',
+            'keywords' => 'TypeSchema changelog, schema diff, compare schemas, semantic versioning, breaking changes',
             'method' => explode('::', __METHOD__),
             'left' => $this->getLeft(),
             'right' => $this->getRight(),
@@ -43,6 +44,7 @@ class Changelog extends ControllerAbstract
         $left = $diff->getLeft() ?? throw new \RuntimeException('Provided no left');
         $right = $diff->getRight() ?? throw new \RuntimeException('Provided no right');
         $messages = [];
+        $error = null;
         try {
             $defLeft = (new TypeSchema($this->schemaManager))->parse($left)->getDefinitions();
             $defRight = (new TypeSchema($this->schemaManager))->parse($right)->getDefinitions();
@@ -51,15 +53,19 @@ class Changelog extends ControllerAbstract
                 $messages[] = [$type, $message];
             }
         } catch (\Throwable $e) {
-            $messages[] = [SemVer::MAJOR, $e->getMessage()];
+            $error = $e->getMessage();
         }
 
         $data = [
             'title' => 'Changelog | TypeSchema',
+            'description' => 'Compare two TypeSchema versions and generate a changelog which lists every change as major, minor or patch.',
+            'keywords' => 'TypeSchema changelog, schema diff, compare schemas, semantic versioning, breaking changes',
             'method' => explode('::', __METHOD__),
             'left' => $left,
             'right' => $right,
-            'messages' => $messages
+            'messages' => $messages,
+            'generated' => true,
+            'error' => $error
         ];
 
         $templateFile = __DIR__ . '/../../../resources/template/tools/changelog.php';

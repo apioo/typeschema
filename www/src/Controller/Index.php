@@ -34,8 +34,10 @@ class Index extends ControllerAbstract
         }
 
         $data = [
+            'description' => 'TypeSchema is a JSON specification to describe data models and to generate type-safe code for many programming languages.',
+            'keywords' => 'TypeSchema, JSON specification, data model, code generation, type-safe, DTO',
             'method' => explode('::', __METHOD__),
-            'types' => array_chunk($types, (int) ceil(count($types) / 2), true),
+            'types' => $types,
         ];
 
         $templateFile = __DIR__ . '/../../resources/template/index.php';
