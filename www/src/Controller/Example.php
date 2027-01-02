@@ -76,7 +76,7 @@ class Example extends ControllerAbstract
     private function convert(string $type, string $file, ?string $namespace, ?array $mapping): string|array
     {
         $config = new Config();
-        $config->put(Config::NAMESPACE, $namespace);
+        $config->put(Config::NAMESPACE_NAME, $namespace);
         $config->put(Config::MAPPING, $mapping);
 
         $context = new FilesystemContext(__DIR__ . '/../../resources/examples');
